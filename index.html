@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Integral Formula Challenge</title>
+
+    <link rel="stylesheet" href="index.css">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div id="welcome">
+
+            <h1> Integral Formula Challenge</h1>
+
+            <p>
+                Identify the correct integration formula or method for each question.
+            </p>
+
+            <button id="start">
+                Start Game
+            </button>
+
+        </div>
+
+        <div id="difficultyScreen">
+
+            <h2>Choose Difficulty</h2>
+
+
+            <button onclick="setDifficulty('Easy')">
+                Easy
+            </button>
+
+
+            <button onclick="setDifficulty('Medium')">
+                Medium
+            </button>
+
+
+            <button onclick="setDifficulty('Hard')">
+                Hard
+            </button>
+
+        </div>
+        <div id="gameScreen">
+            <h2>
+
+                Question 
+                <span id="questionNumber">1</span>
+                /
+                <span id="totalQuestions">20</span>
+
+            </h2>
+ <p>
+
+                 Time Left:
+                <span id="timer">
+                    40
+                </span>
+
+                seconds
+
+            </p>
+            <p>
+             Score:
+
+                <span id="score">
+                    0
+                </span>
+            </p>
+            <hr>
+
+            <h2 id="question">
+                ∫ x⁵ dx
+            </h2>
+            <h3>
+                Which formula should be used?
+
+            </h3>
+            <div id="options">
+                <button class="optionBtn" onclick="checkAnswer('Power Rule')">
+
+                    Power Rule
+                </button>
+                <button class="optionBtn" onclick="checkAnswer('Logarithmic Rule')">
+
+                    Logarithmic Rule
+
+                </button>
+                <button class="optionBtn" onclick="checkAnswer('Exponential Rule')">
+
+                    Exponential Rule
+
+                </button>
+                <button class="optionBtn" onclick="checkAnswer('Integration by Parts')">
+
+                    Integration by Parts
+
+                </button>
+            </div>
+            <br>
+
+            <h2 id="feedback">
+
+            </h2>
+            <button id="nextBtn" onclick="nextQuestion()">
+
+                Next Question
+
+            </button>
+        </div>
+
+   <div id="finalScreen">
+            <h1>
+                🎉 Game Over
+            </h1>
+            <h2>
+
+                Final Score:
+
+                <span id="finalScore">
+                    0
+                </span>
+                <span>
+                    20
+                </span>
+
+            </h2>
+            <h3 id="remark">
+
+            </h3>
+            <button onclick="restartGame()">
+
+                Play Again
+
+            </button>
+
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
