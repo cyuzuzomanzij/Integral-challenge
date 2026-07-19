@@ -1,7 +1,7 @@
 let questions = [];
 let currentQuestion = 0;
 let score = 0;
-let time = 120;
+let time = 200;
 let timer = null;
 let difficulty = "";
 let selectedMethod = "";
@@ -638,7 +638,7 @@ function showQuestion() {
 
 function startTimer() {
     clearInterval(timer);
-    time = 120;
+    time = 200;
     document.getElementById("timer").innerHTML = time;
     document.getElementById("timer").className = "";
 
