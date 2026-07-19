@@ -1,152 +1,86 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Integral Formula Challenge</title>
-
     <link rel="stylesheet" href="index.css">
-
 </head>
-
-
 <body>
-
     <div class="container">
-
-        <div id="welcome">
-
-            <h1> Integral Formula Challenge</h1>
-
-            <p>
-                Identify the correct integration formula or method for each question.
-            </p>
-
-            <button id="start">
-                Start Game
-            </button>
-
+        
+        <div id="welcome" style="display:block;">
+            <h1>📘 Integral Formula Challenge</h1>
+            <p>Identify the correct integration formula or method.</p>
+            <button id="start">Start Game</button>
         </div>
 
-        <div id="difficultyScreen">
-
+       
+        <div id="difficultyScreen" style="display:none;">
             <h2>Choose Difficulty</h2>
-
-
-            <button onclick="setDifficulty('Easy')">
-                Easy
-            </button>
-
-
-            <button onclick="setDifficulty('Medium')">
-                Medium
-            </button>
-
-
-            <button onclick="setDifficulty('Hard')">
-                Hard
-            </button>
-
+            <div class="difficulty-buttons">
+                <button onclick="setDifficulty('Easy')" class="easy-btn">🟢 Easy</button>
+                <button onclick="setDifficulty('Medium')" class="medium-btn">🟡 Medium</button>
+                <button onclick="setDifficulty('Hard')" class="hard-btn">🔴 Hard</button>
+            </div>
         </div>
-        <div id="gameScreen">
-            <h2>
 
-                Question 
-                <span id="questionNumber">1</span>
-                /
-                <span id="totalQuestions">20</span>
+        <div id="gameScreen" style="display:none;">
+            
+            <div class="game-header">
+                <h2>
+                    Question
+                    <span id="questionNumber">1</span>
+                    /
+                    <span id="totalQuestionsDisplay">10</span>
+                </h2>
+                <div class="stats">
+                    <span>⏰ <span id="timer">120</span>s</span>
+                    <span>⭐ Score: <span id="score">0</span></span>
+                </div>
+            </div>
 
-            </h2>
- <p>
-
-                 Time Left:
-                <span id="timer">
-                    40
-                </span>
-
-                seconds
-
-            </p>
-            <p>
-             Score:
-
-                <span id="score">
-                    0
-                </span>
-            </p>
             <hr>
 
-            <h2 id="question">
-                ∫ x⁵ dx
-            </h2>
-            <h3>
-                Which formula should be used?
+            <h2 id="question">∫ x⁵ dx</h2>
 
-            </h3>
+            <h3>Which formula or method should be used?</h3>
             <div id="options">
-                <button class="optionBtn" onclick="checkAnswer('Power Rule')">
-
-                    Power Rule
-                </button>
-                <button class="optionBtn" onclick="checkAnswer('Logarithmic Rule')">
-
-                    Logarithmic Rule
-
-                </button>
-                <button class="optionBtn" onclick="checkAnswer('Exponential Rule')">
-
-                    Exponential Rule
-
-                </button>
-                <button class="optionBtn" onclick="checkAnswer('Integration by Parts')">
-
-                    Integration by Parts
-
-                </button>
+                <button class="optionBtn" data-index="0">Option 1</button>
+                <button class="optionBtn" data-index="1">Option 2</button>
+                <button class="optionBtn" data-index="2">Option 3</button>
+                <button class="optionBtn" data-index="3">Option 4</button>
             </div>
-            <br>
 
-            <h2 id="feedback">
+           
+            <h3>Write your final answer:</h3>
+            <input 
+                type="text" 
+                id="userAnswer"
+                placeholder="Example: x⁶/6 + c"
+            >
+            <button id="submitAnswer">Submit Answer</button>
 
-            </h2>
-            <button id="nextBtn" onclick="nextQuestion()">
+          
+            <div id="feedback"></div>
 
-                Next Question
-
-            </button>
+           
+            <button id="nextBtn" style="display:none;">Next Question →</button>
         </div>
 
-   <div id="finalScreen">
-            <h1>
-                🎉 Game Over
-            </h1>
+        <div id="finalScreen" style="display:none;">
+            <h1>🎉 Game Over</h1>
             <h2>
-
                 Final Score:
-
-                <span id="finalScore">
-                    0
-                </span>
-                <span>
-                    20
-                </span>
-
+                <span id="finalScore">0</span>
+                /
+                <span id="finalTotal">10</span>
             </h2>
-            <h3 id="remark">
-
-            </h3>
-            <button onclick="restartGame()">
-
-                Play Again
-
-            </button>
-
+            <h3 id="remark"></h3>
+            <button onclick="restartGame()">🔄 Play Again</button>
         </div>
     </div>
+
     <script src="index.js"></script>
 </body>
-
 </html>
